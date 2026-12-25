@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Added — IMPS Charges Settlement Required</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#13243B',
+                            900: '#0A192F',
+                            950: '#09182E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        /* Smooth custom scrollbar inside scrollable settlement card */
+        .settlement-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .settlement-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .settlement-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .settlement-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-900/95 text-slate-800 font-sans antialiased min-h-screen flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- Main Responsive Settlement Modal / View Container -->
+    <main id="impsSettlementContainer" class="w-full max-w-md sm:max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-700/60 overflow-hidden flex flex-col max-h-[94vh]">
+        
+        <!-- Top Dark Navy Header Bar (#0A192F) -->
+        <header class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0 border-b border-slate-800">
+            <div class="flex items-center gap-3 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0 shadow-[0_0_8px_rgba(251,191,36,0.8)]" aria-hidden="true"></span>
+                <h1 class="font-bold text-base sm:text-lg leading-snug text-white tracking-tight">
+                    Account Added — IMPS Charges Settlement Required
+                </h1>
+            </div>
+            <button id="closeTopBtn" type="button" aria-label="Close panel" title="Close"
+                class="w-8 h-8 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 flex items-center justify-center transition shrink-0 cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </header>
+
+        <!-- VIEW 1: Continuous Three-Section Scrollable Settlement Flow -->
+        <div id="settlementFlowView" class="flex-1 overflow-y-auto settlement-scroll p-4 sm:p-6 space-y-5 bg-white">
+            
+            <!-- SECTION 1: Beneficiary Account Successfully Added -->
+            <section aria-labelledby="benAddedHeading" class="space-y-4">
+                <!-- Green Success Banner Card -->
+                <div class="bg-emerald-50/90 border border-emerald-200/90 rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-start gap-3.5">
+                        <!-- Green User-Check Badge -->
+                        <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm text-lg">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h2 id="benAddedHeading" class="font-bold text-base sm:text-lg text-slate-900 leading-snug">
+                                Beneficiary Account Successfully Added
+                            </h2>
+                            <!-- Pill Badge -->
+                            <span class="inline-block mt-2 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300">
+                                AWAITING IMPS FEE PAYMENT
+                            </span>
+                            <!-- Copy -->
+                            <p class="mt-3 text-sm text-slate-700 leading-relaxed">
+                                The recipient account details have been verified and linked to your transfer queue. Your principal transfer of <strong class="font-bold text-slate-950 font-mono tabular-nums">₹2,34,500.00</strong> is currently on hold until the mandatory IMPS service charges are paid.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Added Beneficiary Account Particulars Card -->
+                <div class="bg-slate-50/90 border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-3.5">
+                    <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/80">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                            ADDED BENEFICIARY ACCOUNT PARTICULARS
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">
+                            <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                            ACCOUNT LINKED
+                        </span>
+                    </div>
+
+                    <dl class="space-y-2.5 text-sm">
+                        <div class="flex items-baseline justify-between gap-4">
+                            <dt class="text-slate-500 font-medium shrink-0">Beneficiary Name</dt>
+                            <dd class="font-bold text-slate-950 text-right">Sultana Banu</dd>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-4">
+                            <dt class="text-slate-500 font-medium shrink-0">Bank Name</dt>
+                            <dd class="font-bold text-slate-900 text-right">IndusInd Bank</dd>
+                        </div>
+                        <div class="flex items-baseline justify-between gap-4">
+                            <dt class="text-slate-500 font-medium shrink-0">Account Number</dt>
+                            <dd class="font-mono font-bold text-slate-950 text-right tabular-nums tracking-wide">158971212147</dd>
+                        </div>
+                        <div class="flex items-start justify-between gap-4">
+                            <dt class="text-slate-500 font-medium shrink-0">IFSC Code &amp; Type</dt>
+                            <dd class="font-mono font-bold text-slate-900 text-right leading-snug">
+                                INDB0001419<br>
+                                <span class="font-sans font-semibold text-slate-700">(Savings)</span>
+                            </dd>
+                        </div>
+                    </dl>
+                </div>
+            </section>
+
+            <!-- SECTION 2: Action Required Warning & Charges Table -->
+            <section aria-labelledby="actionRequiredHeading" class="bg-amber-50/80 border-2 border-amber-300/90 rounded-2xl p-4 sm:p-5 space-y-4">
+                <div class="flex items-start gap-3">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-600 text-lg mt-0.5 shrink-0"></i>
+                    <div>
+                        <h2 id="actionRequiredHeading" class="font-extrabold text-xs sm:text-sm uppercase tracking-wide text-amber-950 leading-snug">
+                            ACTION REQUIRED: PAY IMPS CHARGES BEFORE COMPLETING TRANSACTION
+                        </h2>
+                        <p class="text-sm text-amber-900/90 mt-1 leading-relaxed">
+                            Customer must pay the applicable IMPS service charges before completing and releasing the transfer.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Charges Breakdown Card -->
+                <div class="bg-white border border-amber-200/90 rounded-xl p-4 space-y-2.5 text-sm shadow-2xs">
+                    <div class="flex items-baseline justify-between gap-3">
+                        <span class="text-slate-600 leading-snug">Transfer Principal (Held in Queue)</span>
+                        <span class="font-mono font-semibold text-slate-900 tabular-nums shrink-0">₹2,34,500.00</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-3">
+                        <span class="text-slate-600 leading-snug">NPCI IMPS Switching &amp; Settlement Charge</span>
+                        <span class="font-mono font-semibold text-slate-900 tabular-nums shrink-0">₹35,250.00</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-3">
+                        <span class="text-slate-600 leading-snug">Goods &amp; Services Tax (GST @ 18%)</span>
+                        <span class="font-mono font-semibold text-slate-900 tabular-nums shrink-0">₹650.60</span>
+                    </div>
+
+                    <div class="border-t border-slate-200 pt-3 mt-2 flex items-baseline justify-between gap-3">
+                        <span class="font-bold text-slate-950 text-sm sm:text-base leading-snug">IMPS Charges Payable Now</span>
+                        <span class="font-mono font-extrabold text-lg sm:text-xl text-amber-600 tabular-nums shrink-0">₹35,900.60</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Why IMPS Charges Are Required -->
+            <section aria-labelledby="whyImpsHeading" class="bg-navy-950 text-white rounded-2xl p-5 border border-slate-800 space-y-4 shadow-md">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-circle-question text-base"></i>
+                    </div>
+                    <h2 id="whyImpsHeading" class="font-bold text-base sm:text-lg text-white leading-snug">
+                        Why IMPS Charges Are Required
+                    </h2>
+                </div>
+
+                <div class="space-y-3.5 text-sm leading-relaxed text-slate-200">
+                    <!-- Bullet 1: Lightning -->
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-bolt text-emerald-400 mt-1 shrink-0 text-sm"></i>
+                        <p>
+                            <strong class="font-bold text-white">24×7 Real-Time NPCI Interbank Settlement:</strong> Unlike batch-based NEFT, IMPS routes funds instantaneously 24×7×365 (including Sundays and bank holidays) through the National Payments Corporation of India (NPCI) Immediate Payment Service network.
+                        </p>
+                    </div>
+
+                    <!-- Bullet 2: Shield -->
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-shield-halved text-emerald-400 mt-1 shrink-0 text-sm"></i>
+                        <p>
+                            <strong class="font-bold text-white">Dedicated Interbank Clearing &amp; Security Infrastructure:</strong> Covers real-time ISO 8583 messaging, instant beneficiary account validation, and multi-layer cryptographic settlement between originating and destination banks.
+                        </p>
+                    </div>
+
+                    <!-- Bullet 3: Coin / Receipt -->
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-receipt text-emerald-400 mt-1 shrink-0 text-sm"></i>
+                        <p>
+                            <strong class="font-bold text-white">Separate Fee Settlement Policy:</strong> Principal transfer funds are held in escrow/pending state until the mandatory interbank IMPS handling charge and applicable GST are settled separately by the remitter.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Sticky Footer Action Buttons -->
+        <footer id="settlementFooter" class="bg-white border-t border-slate-200 p-4 sm:px-6 sm:py-4 space-y-2.5 shrink-0">
+            <button id="cancelTransferBtn" type="button"
+                class="w-full py-3 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-800 font-semibold text-sm sm:text-base transition cursor-pointer">
+                Cancel Transfer
+            </button>
+            <button id="payChargesBtn" type="button"
+                class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2.5 cursor-pointer">
+                <i class="fa-solid fa-lock text-sm"></i>
+                <span>Pay IMPS Charges (₹35,900.60) &amp; Complete Transaction</span>
+            </button>
+        </footer>
+
+        <!-- NEW VIEW: Processing Payment State (Shown after clicking Pay) -->
+        <div id="processingStateView" class="hidden flex-1 overflow-y-auto settlement-scroll p-8 sm:p-10 text-center flex flex-col items-center justify-center space-y-5 bg-white">
+            <div class="relative w-16 h-16 flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full border-4 border-emerald-100"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-emerald-600 border-t-transparent animate-spin"></div>
+                <i class="fa-solid fa-lock text-emerald-600 text-xl"></i>
+            </div>
+
+            <div class="space-y-2 max-w-sm">
+                <h2 class="text-xl font-bold text-slate-950">Processing, Please Wait...</h2>
+                <p id="processingStatusText" class="text-sm text-slate-600 leading-relaxed">
+                    Connecting securely to the NPCI IMPS settlement gateway to process <strong class="font-mono text-slate-900">₹35,900.60</strong>. Do not close or refresh this window.
+                </p>
+            </div>
+
+            <!-- Simple Progress Bar -->
+            <div class="w-full max-w-xs bg-slate-100 rounded-full h-2 overflow-hidden">
+                <div id="processingBar" class="bg-emerald-600 h-2 rounded-full transition-all duration-700 ease-out" style="width: 15%"></div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: Settlement Completed Confirmation State -->
+        <div id="completedStateView" class="hidden flex-1 overflow-y-auto settlement-scroll p-6 sm:p-8 text-center space-y-5 bg-white">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div class="space-y-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    IMPS CHARGES PAID • TRANSFER COMPLETED
+                </span>
+                <h2 class="text-xl font-bold text-slate-950">IMPS Charges Settled &amp; Transfer Released</h2>
+                <p class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                    Mandatory IMPS charges of <strong class="font-mono text-slate-900">₹35,900.60</strong> have been paid, and your principal transfer of <strong class="font-mono text-slate-900">₹2,34,500.00</strong> to <strong class="text-slate-900">Sultana Banu</strong> (IndusInd Bank • <span class="font-mono">158971212147</span>) is now completed.
+                </p>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-left text-xs sm:text-sm space-y-2 max-w-md mx-auto">
+                <div class="flex justify-between gap-2">
+                    <span class="text-slate-500">Beneficiary Account</span>
+                    <span class="font-semibold text-emerald-700">Added &amp; Active</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                    <span class="text-slate-500">IMPS Charges Paid</span>
+                    <span class="font-mono font-bold text-slate-900 tabular-nums">₹35,900.60</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                    <span class="text-slate-500">Principal Released</span>
+                    <span class="font-mono font-bold text-slate-900 tabular-nums">₹2,34,500.00</span>
+                </div>
+                <div class="flex justify-between gap-2 pt-2 border-t border-slate-200">
+                    <span class="text-slate-500">NPCI RRN Reference</span>
+                    <span id="settledRrnCode" class="font-mono font-bold text-navy-900">634022849105</span>
+                </div>
+            </div>
+
+            <div class="pt-1">
+                <button id="resetFlowBtn" type="button"
+                    class="w-full sm:w-auto px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition inline-flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Reset Settlement Flow</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- VIEW 3: Cancelled / Closed State Feedback -->
+        <div id="cancelledStateView" class="hidden flex-1 overflow-y-auto settlement-scroll p-6 sm:p-8 text-center space-y-5 bg-white">
+            <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto text-3xl">
+                <i class="fa-solid fa-ban"></i>
+            </div>
+
+            <div class="space-y-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                    TRANSFER CANCELLED • FEE NOT PAID
+                </span>
+                <h2 class="text-xl font-bold text-slate-950">Transfer Cancelled Before Fee Settlement</h2>
+                <p class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                    No IMPS charges (<strong class="font-mono">₹35,900.60</strong>) or principal amount (<strong class="font-mono">₹2,34,500.00</strong>) were debited. Beneficiary <strong class="text-slate-900">Sultana Banu</strong> remains linked in your account directory.
+                </p>
+            </div>
+
+            <div class="pt-1">
+                <button id="reopenFlowBtn" type="button"
+                    class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition inline-flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-arrow-rotate-left"></i>
+                    <span>Return to IMPS Charges Settlement</span>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', (
